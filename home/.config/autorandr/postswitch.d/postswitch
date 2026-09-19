@@ -23,6 +23,8 @@ if pgrep --exact i3 >/dev/null; then
     sleep 0.5 && i3-apply-rules.sh
 fi
 
+sleep 0.5 && systemctl --user restart dev-podman-host.service || err_display 'restarting dev-podman-host.service fails' 'autorandr-postswitch'
+
 #sleep 1
 # workaround for https://github.com/hluk/CopyQ/issues/1595
 #pgrep copyq >/dev/null && restart_copyq
